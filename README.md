@@ -71,11 +71,10 @@ Build before testing. The test script starts its own local preview of dist, open
 
 The Vite base is `/NoteFlow/`. Hash routes such as `/NoteFlow/#/favorites` load through the same index file on refresh.
 
-1. Create a GitHub repository named NoteFlow and publish the source when ready.
-2. Run `npm ci` and `npm run build`.
-3. Publish the **contents** of dist at the root of a dedicated gh-pages branch. Include index.html and the assets directory.
-4. In repository Settings → Pages choose deployment from a branch, select gh-pages and the root directory, then save.
-5. Open `https://<username>.github.io/NoteFlow/` and refresh a hash route to verify it. Repeat the build and branch update for new releases.
+1. In repository Settings → Pages → Build and deployment, set Source to GitHub Actions.
+2. Push to main or open Actions → Deploy NoteFlow to GitHub Pages → Run workflow and select main.
+3. The workflow installs locked dependencies, lints, builds and tests the production output in Chrome. Only a successful build publishes dist through the github-pages environment.
+4. After deployment, open [NoteFlow](https://madhan09-00.github.io/NoteFlow/) and refresh the Favorites route to verify navigation.
 
 ## Future improvements
 
